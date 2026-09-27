@@ -13,10 +13,16 @@ return {
 			"lua",
 			"python",
 			"typescript",
+			"javascript",
 			"java",
 			"tsx",
 			"markdown",
 			"markdown_inline",
+			"svelte",
+			"html",
+			"css",
+			"scss",
+			"pug",
 		})
 
 		vim.api.nvim_create_autocmd("FileType", {

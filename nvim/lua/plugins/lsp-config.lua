@@ -5,6 +5,7 @@ local servers = {
 	"jdtls",
 	"marksman",
 	"tailwindcss",
+	"svelte",
 }
 
 return {
