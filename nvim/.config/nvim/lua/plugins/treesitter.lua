@@ -23,6 +23,7 @@ return {
 			"css",
 			"scss",
 			"pug",
+			"c",
 		})
 
 		vim.api.nvim_create_autocmd("FileType", {

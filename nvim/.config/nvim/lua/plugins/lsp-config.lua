@@ -6,6 +6,7 @@ local servers = {
 	"marksman",
 	"tailwindcss",
 	"svelte",
+	"clangd",
 }
 
 return {
@@ -40,6 +41,25 @@ return {
 							library = vim.api.nvim_get_runtime_file("", true),
 						},
 						telemetry = { enable = false },
+					},
+				},
+			})
+
+			vim.lsp.config("jdtls", {
+				cmd_env = {
+					JAVA_HOME = "/usr/lib/jvm/java-27-openjdk",
+				},
+				settings = {
+					java = {
+						configuration = {
+							runtimes = {
+								{
+									name = "JavaSE-21",
+									path = "/usr/lib/jvm/java-21-openjdk",
+									default = true,
+								},
+							},
+						},
 					},
 				},
 			})

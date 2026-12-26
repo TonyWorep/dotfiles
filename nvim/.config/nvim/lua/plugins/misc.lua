@@ -9,7 +9,17 @@ return {
 	},
 	{
 		"windwp/nvim-ts-autotag",
-		opts = {},
+		event = "InsertEnter",
+		opts = {
+			opts = {
+				enable_close = true,
+				enable_rename = true,
+			},
+			per_filetype = {
+				["typescriptreact"] = { enable_close = false },
+				["javascriptreact"] = { enable_close = false },
+			},
+		},
 	},
 	{
 		"windwp/nvim-autopairs",
