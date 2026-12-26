@@ -34,6 +34,7 @@
 | [tmux](tmux/.config/tmux)                | Terminal sessions         | [tmux.conf](tmux/.config/tmux/tmux.conf)                                                                                 |
 | [nvim](nvim/.config/nvim)                | Editor                    | [init.lua](nvim/.config/nvim/init.lua), [config](nvim/.config/nvim/lua/config), [plugins](nvim/.config/nvim/lua/plugins) |
 | [yazi](yazi/.config/yazi)                | File manager              | [yazi.toml](yazi/.config/yazi/yazi.toml), [theme.toml](yazi/.config/yazi/theme.toml)                                     |
+| [btop](btop/.config/btop) | System monitor | [btop.conf](btop/.config/btop/btop.conf), [themes](btop/.config/btop/themes) |
 | [fastfetch](fastfetch/.config/fastfetch) | Abacord 67 lol            | [config.jsonc](fastfetch/.config/fastfetch/config.jsonc), [logo](fastfetch/.config/fastfetch/abacordlogo.txt)            |
 
 ### Others
@@ -55,7 +56,7 @@
 ```bash
 git clone https://github.com/TonyWorep/dotfiles.git ~/Prosjekter/dotfiles
 cd ~/Prosjekter/dotfiles
-stow fastfetch kanshi kitty mako mango nvim quickshell-lock quickshell-polkit rofi scripts tmux waybar yazi zsh
+stow btop fastfetch kanshi kitty mako mango nvim quickshell-lock quickshell-polkit rofi scripts tmux waybar yazi zsh
 ```
 
 **Done manually:**
