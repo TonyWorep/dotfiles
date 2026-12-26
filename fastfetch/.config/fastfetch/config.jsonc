@@ -42,7 +42,7 @@
     {
       "type": "datetime",
       "key": " ",
-      "format": " {#white}󰃮 {1}-{4}-{10} {14}:{18}:{20} ({22})",
+      "format": " {#white}󰃮 {1}-{4}-{day-pretty} {14}:{18}:{20} ({22})",
     },
     "break",
     {
@@ -104,7 +104,7 @@
       "type": "terminalsize",
       "key": "├╴󰘖 Size     │",
       "keyColor": "yellow",
-      "format": "{1} colums × {2} rows ({3}px × {4}px)",
+      "format": "{2} columns × {1} rows ({3}px × {4}px)",
     },
     {
       "type": "custom",
@@ -171,7 +171,7 @@
       "type": "sound",
       "key": "├╴󰋋 Sound    │",
       "keyColor": "blue",
-      "format": "{2:20}{5} {3}",
+      "format": "{name}",
     },
     {
       "type": "custom",
