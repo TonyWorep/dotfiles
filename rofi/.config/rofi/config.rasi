@@ -1,0 +1,107 @@
+configuration {
+    modi: "drun,power:/home/tony/.local/bin/power.sh,clipboard:/home/tony/.local/bin/clipboard.sh";
+    show-icons: true;
+    font: "JetBrainsMono Nerd Font 12";
+
+    display-drun: "󰍉";
+    display-power: "󰐥";
+    display-clipboard: "󰅌";
+
+    drun-display-format: "{name} [<span weight='light' size='small'><i>({generic})</i></span>]";
+}
+
+* {
+    /* Catppuccin Mocha */
+    base-glass: #1e1e2ebf;   /* base, about 75% opaque */
+    row-hover:  #45475a80;   /* surface1, half see-through */
+    text:       #cdd6f4;   /* rosewater: warm near-white */
+    subtext:    #a6adc8;
+    overlay:    #7f849c;
+    accent:     #cba6f7;
+
+    background-color: transparent;
+    text-color: @text;
+    margin: 0;
+    padding: 0;
+    spacing: 0;
+}
+
+window {
+    width: 600px;
+    background-color: @base-glass;
+    border: 0;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+mainbox {
+    spacing: 10px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding: 6px 10px;
+    spacing: 12px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    font: "JetBrainsMono Nerd Font Propo 12";
+    text-color: @text;
+}
+
+entry {
+    text-color: @text;
+    cursor-color: @accent;
+    placeholder: "Søk";
+    placeholder-color: @overlay;
+    cursor: text;
+}
+
+listview {
+    border: 0;
+    lines: 5;
+    columns: 1;
+    fixed-height: true;
+    scrollbar: false;
+    spacing: 4px;
+}
+
+element {
+    padding: 8px 10px;
+    border-radius: 8px;
+    spacing: 12px;
+    cursor: pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color: @text;
+}
+
+element selected.normal {
+    background-color: @row-hover;
+    text-color: @text;
+}
+
+element-icon {
+    size: 24px;
+    background-color: inherit;
+    cursor: inherit;
+}
+
+element-text {
+    background-color: inherit;
+    text-color: inherit;
+    highlight: bold #cba6f7;
+    vertical-align: 0.5;
+    cursor: inherit;
+}
+
+message {
+    border: 0;
+    background-color: @row-hover;
+    border-radius: 8px;
+    padding: 10px;
+}

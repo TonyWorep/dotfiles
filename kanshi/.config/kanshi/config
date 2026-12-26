@@ -1,0 +1,10 @@
+# Laptop + MSI monitor above it
+profile docked {
+    output HDMI-A-1 mode 1920x1080@199.997Hz position 0,0 scale 1
+    output "*" mode 2880x1800@120Hz position 60,1080 scale 1.6
+}
+
+# Laptop alone
+profile laptop {
+    output "*" mode 2880x1800@120Hz position 0,0 scale 1.6
+}

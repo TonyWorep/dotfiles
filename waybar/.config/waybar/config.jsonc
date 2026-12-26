@@ -1,0 +1,136 @@
+// Waybar for Mango, Catppuccin Mocha
+// Based on sahaj-b/dotfiles and ImSb91/hyprland-dotfiles
+{
+  "layer": "top",
+  "position": "top",
+  "output": ["eDP-1", "eDP-2"],
+  "height": 0,
+  "spacing": 6,
+  "margin-top": 4,
+  "margin-left": 6,
+  "margin-right": 6,
+
+  "modules-left": ["custom/music", "custom/cava"],
+  "modules-center": ["ext/workspaces"],
+  "modules-right": [
+    "memory",
+    "battery#power",
+    "battery",
+    "pulseaudio",
+    "backlight",
+    "network",
+    "clock",
+  ],
+
+  // ---------- Left: music ----------
+  "custom/music": {
+    "exec": "~/.config/waybar/scripts/music.sh",
+    "return-type": "json",
+    "format": "{}",
+    "min-length": 40,
+    "max-length": 60,
+    "align": 0.5,
+    "restart-interval": 5,
+    "on-click": "playerctl play-pause",
+    "on-click-middle": "playerctl previous",
+    "on-click-right": "playerctl next",
+  },
+
+  "custom/cava": {
+    "exec": "~/.config/waybar/scripts/cava.sh",
+    "format": "{}",
+    "tooltip": false,
+    "restart-interval": 5,
+  },
+
+  // ---------- Center: tags ----------
+  "ext/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "sort-by-id": true,
+  },
+
+  // ---------- Right ----------
+  "memory": {
+    "interval": 5,
+    "format": "󰍛 {percentage}%",
+    "tooltip-format": "{used:0.1f} / {total:0.1f} GiB used",
+    "states": {
+      "warning": 70,
+      "critical": 90,
+    },
+  },
+
+  // Power draw in watts (charging rate when plugged in)
+  "battery#power": {
+    "interval": 5,
+    "format": "󱐋 {power:.1f}W",
+    "tooltip": false,
+  },
+
+  "battery": {
+    "interval": 10,
+    "states": {
+      "warning": 30,
+      "critical": 15,
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-icons": ["󰂎", "󰁻", "󰁼", "󰁽", "󰁿", "󰂁", "󰁹"],
+    "tooltip-format": "{timeTo}",
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 {volume}%",
+    "format-icons": {
+      "headphone": "󰋋",
+      "headset": "󰋋",
+      "default": ["󰕿", "󰖀", "󰕾"],
+    },
+    "scroll-step": 5,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "tooltip-format": "{desc}",
+  },
+
+  "backlight": {
+    "format": "{icon} {percent}%",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "on-scroll-up": "brightnessctl -d 'amdgpu_bl*' set 5%+",
+    "on-scroll-down": "brightnessctl -d 'amdgpu_bl*' set 5%-",
+    "tooltip": false,
+  },
+
+  "network": {
+    "format-wifi": "{icon}",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤮",
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+    "tooltip-format-ethernet": "{ifname}",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click": "kitty -e nmtui",
+  },
+
+  "clock": {
+    "format": "{:%a %d.%m  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "left",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#89b4fa'><b>{}</b></span>",
+        "days": "<span color='#cdd6f4'>{}</span>",
+        "weeks": "<span color='#6c7086'>W{}</span>",
+        "weekdays": "<span color='#f9e2af'><b>{}</b></span>",
+        "today": "<span color='#f38ba8'><b><u>{}</u></b></span>",
+      },
+    },
+    "actions": {
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down",
+    },
+  },
+}

@@ -1,0 +1,153 @@
+/* Waybar for Mango, Catppuccin Mocha
+ * Pill style based on sahaj-b/dotfiles */
+
+@import "mocha.css";
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 14px;
+  min-height: 0;
+  border: none;
+}
+
+window#waybar {
+  background: transparent;
+  color: @text;
+}
+
+tooltip {
+  background: @mantle;
+  color: @text;
+  border: 1px solid @mauve;
+  border-radius: 8px;
+}
+
+/* ---------- Shared pill look ---------- */
+#custom-music,
+#custom-cava,
+#workspaces,
+#memory,
+#battery,
+#pulseaudio,
+#backlight,
+#network,
+#clock {
+  background: @base;
+  border-radius: 8px;
+  padding: 2px 12px;
+  margin: 1px 0px;
+}
+
+/* ---------- Music ---------- */
+#custom-music {
+  color: @mauve;
+}
+
+#custom-music.paused {
+  color: @overlay1;
+}
+
+#custom-cava {
+  color: @mauve;
+  padding: 2px 10px;
+  animation: rainbow 20s linear infinite;
+}
+
+/* ---------- Tags ---------- */
+#workspaces {
+  padding: 2px 4px;
+}
+
+#workspaces button {
+  color: @overlay1;
+  background: transparent;
+  padding: 0px 8px;
+  margin: 1px 2px;
+  border-radius: 6px;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#workspaces button:hover {
+  color: @crust;
+  background: @surface1;
+  box-shadow: none;
+}
+
+#workspaces button.active {
+  color: @crust;
+  background: @lavender;
+  font-weight: bold;
+  min-width: 30px;
+}
+
+#workspaces button.urgent {
+  color: @crust;
+  background: @red;
+  font-weight: bold;
+}
+
+/* ---------- Right side ---------- */
+#memory {
+  color: @blue;
+}
+
+#battery.power {
+  color: @yellow;
+}
+
+#battery {
+  color: @green;
+}
+
+#pulseaudio {
+  color: @mauve;
+}
+
+#pulseaudio.muted {
+  color: @overlay1;
+}
+
+#backlight {
+  color: @peach;
+}
+
+#network {
+  color: @sapphire;
+}
+
+#network.disconnected {
+  color: @red;
+}
+
+#clock {
+  color: @lavender;
+}
+
+/* ---------- Warnings ---------- */
+#memory.warning,
+#battery.warning:not(.charging) {
+  background: @peach;
+  color: @crust;
+  font-weight: bold;
+}
+
+#memory.critical,
+#battery.critical:not(.charging) {
+  background: @red;
+  color: @crust;
+  font-weight: bold;
+}
+
+#battery.charging {
+  color: @green;
+}
+
+/* ---------- Visualizer color cycle ---------- */
+@keyframes rainbow {
+  0%   { color: @mauve; }
+  20%  { color: @pink; }
+  40%  { color: @sapphire; }
+  60%  { color: @teal; }
+  80%  { color: @lavender; }
+  100% { color: @mauve; }
+}
