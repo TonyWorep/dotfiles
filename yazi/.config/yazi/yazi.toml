@@ -1,0 +1,4 @@
+[opener]
+edit = [
+  { run = 'if [ -n "$TMUX" ]; then tmux new-window -c "$PWD" "$EDITOR" %s; tmux display-popup -C; else "$EDITOR" %s; fi', block = true, desc = "Open in new tmux window", for = "unix" },
+]
