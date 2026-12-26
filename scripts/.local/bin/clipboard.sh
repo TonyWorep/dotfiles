@@ -1,3 +1,4 @@
+#!/bin/sh
 # Clipboard history as a rofi mode (uses cliphist).
 # Rofi runs this with no argument to get the list, and runs it again
 # with the chosen entry when you pick one.

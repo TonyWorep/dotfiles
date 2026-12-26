@@ -1,3 +1,4 @@
+#!/bin/sh
 # Area screenshot: always copied to the clipboard.
 # A notification with a preview pops up: click it to also save the file.
 # Ignore it (or close it) and nothing is saved.
@@ -19,7 +20,7 @@ action=$(notify-send -i "$tmp" -t 8000 -A "default=Save" \
 if [ "$action" = "default" ]; then
     mkdir -p "$dir"
     mv "$tmp" "$dir/$name"
-    notify-send -i "$dir/$name" -t 3000 "Skjermbildet ble lagra "$name"
+    notify-send -i "$dir/$name" -t 3000 "Skjermbildet ble lagra" "$name"
 else
     rm -f "$tmp"
 fi

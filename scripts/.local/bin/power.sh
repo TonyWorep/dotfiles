@@ -1,3 +1,4 @@
+#!/bin/sh
 # Power menu as a rofi mode.
 # "Lock" only shows up when swaylock is installed.
 

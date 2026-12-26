@@ -1,3 +1,4 @@
+#!/bin/sh
 # Locks the screen with the same look as the login screen.
 # Usage: lock.sh          use the theme that the login screen uses
 # If the lock screen can't start or crashes, swaylock takes over.

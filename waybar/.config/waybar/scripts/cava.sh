@@ -1,3 +1,4 @@
+#!/bin/sh
 # Audio visualizer for waybar.
 # Runs cava in "raw" mode and turns its numbers (0-7) into bar characters.
 # After a few seconds of silence it shows invisible bars, so the pill

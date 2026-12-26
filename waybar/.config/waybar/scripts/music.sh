@@ -1,3 +1,4 @@
+#!/bin/sh
 # "Now playing" for waybar, using playerctl.
 
 SEP='|::|'
