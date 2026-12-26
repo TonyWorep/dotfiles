@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = spotify
+
+[Action]
+Description = Reapplying Spicetify theme...
+When = PostTransaction
+Exec = /bin/sh -c "chown tony /opt/spotify && chown -R tony /opt/spotify/Apps && runuser -l tony -c '/home/tony/.spicetify/spicetify -n backup apply'"
