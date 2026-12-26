@@ -1,0 +1,10 @@
+[SddmGreeterTheme]
+Name=Hollow Knight
+Description=Big clock, blurred glass and Catppuccin Mocha colours
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=hollow-knight
+Theme-API=2.0
+QtVersion=6
