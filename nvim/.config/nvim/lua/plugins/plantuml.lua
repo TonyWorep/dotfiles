@@ -4,7 +4,7 @@ return {
 		version = "*",
 		config = function()
 			require("plantuml").setup({
-				renderer = "imv",
+				renderer = { type = "imv" },
 			})
 		end,
 	},
